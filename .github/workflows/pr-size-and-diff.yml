@@ -2,21 +2,23 @@ name: PR Size and Diff
 on: pull_request
 permissions:
   contents: read
-  pull-requests: write
 jobs:
   checks:
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Diff Calculator Action
-        uses: themoin/diff-calculator@v0.2.3
+        uses: themoin/diff-calculator@c8659ef8d22c547fc3b16984a8a39fba63657088 # v0.2.3
         with:
           source: ${{ github.event.pull_request.head.sha }}
           target: ${{ github.event.pull_request.base.sha }}
       - name: limit-size
-        uses: 7PH/limit-size@v1.0.0
+        uses: 7PH/limit-size@301725782a5b1883b2a277e3b446e58dd3fcf84c # v1.0.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           files: "**/*: 25mb"
