@@ -1,14 +1,22 @@
 name: Issue First Automation
 on:
   workflow_run:
+    workflows:
+      - "ChatGPT Marketplace Actions"
+      - "PR Size and Diff"
+      - "Repository Maintenance"
+      - "Secret Exposure Scan"
     types: [completed]
   pull_request_target:
     types: [opened, reopened, ready_for_review]
 permissions:
   actions: read
   contents: read
-  issues: write
-  pull-requests: write
 jobs:
   policy:
-    uses: samusa099/Agency-Statup/.github/workflows/reusable-issue-first.yml@83b676ff18b2afd2a5c5aca48039e3c3a44db7c1
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: samusa099/Agency-Statup/.github/workflows/reusable-issue-first.yml@b8b95698d1623411a2166d3fea79a0c63aa7ac40
